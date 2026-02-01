@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JS Assignment 3 </title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background: #f0f2f5; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        h1 { color: #1a73e8; border-bottom: 2px solid #1a73e8; padding-bottom: 10px; }
+        .card { background: #fff; border: 1px solid #e0e0e0; margin-bottom: 15px; padding: 15px; border-radius: 8px; }
+        .card h3 { margin-top: 0; color: #333; font-size: 1.1em; }
+        button { background: #1a73e8; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #1557b0; }
+        .output { margin-top: 10px; padding: 10px; background: #f8f9fa; border-left: 4px solid #1a73e8; font-family: monospace; white-space: pre-wrap; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>JS Assignment 3</h1>
+
+    <div class="card">
+        <h3>1. Filter Vowel States (Array.filter)</h3>
+        <button onclick="runQ1()">Filter States</button>
+        <div id="res1" class="output"></div>
+    </div>
+
+    <div class="card">
+        <h3>2. Reverse Word Order</h3>
+        <button onclick="runQ2()">Reverse 'I love my India'</button>
+        <div id="res2" class="output"></div>
+    </div>
+
+    <div class="card">
+        <h3>3. INDIA to INDONESIA (Array.splice)</h3>
+        <button onclick="runQ3()">Modify String</button>
+        <div id="res3" class="output"></div>
+    </div>
+
+    <div class="card">
+        <h3>4. Count Vowels & Consonants</h3>
+        <input type="text" id="strInput" value="JavaScript is an amazing language" style="width:70%">
+        <button onclick="runQ4()">Count</button>
+        <div id="res4" class="output"></div>
+    </div>
+
+    <div class="card">
+        <h3>5. Correct Sentence (String.replace)</h3>
+        <button onclick="runQ5()">Fix: 'I love JavaScrip'</button>
+        <div id="res5" class="output"></div>
+    </div>
+
+    <div class="card">
+        <h3>6. Filter > 5 (Array.filter)</h3>
+        <button onclick="runQ6()">Filter [1,2,3,9,10,7,5,4,3]</button>
+        <div id="res6" class="output"></div>
+    </div>
+
+    <div class="card">
+        <h3>7. Student Averages (Map & Reduce)</h3>
+        <button onclick="runQ7()">Calculate Averages</button>
+        <div id="res7" class="output"></div>
+    </div>
+
+    <div class="card">
+        <h3>8. Repeated Sum of Digits</h3>
+        <input type="number" id="numInput" value="456">
+        <button onclick="runQ8()">Sum Digits</button>
+        <div id="res8" class="output"></div>
+    </div>
+
+    <div class="card">
+        <h3>9. Count Words in Paragraph</h3>
+        <button onclick="runQ9()">Count Words</button>
+        <div id="res9" class="output"></div>
+    </div>
+
+    <div class="card">
+        <h3>10. Reverse a String</h3>
+        <button onclick="runQ10()">Reverse 'Hello'</button>
+        <div id="res10" class="output"></div>
+    </div>
+
+    <div class="card">
+        <h3>11. Complex Student Data Average</h3>
+        <button onclick="runQ11()">Process Objects</button>
+        <div id="res11" class="output"></div>
+    </div>
+</div>
+
+<script>
+    function show(id, data) {
+        const el = document.getElementById(id);
+        el.style.display = 'block';
+        el.innerText = typeof data === 'object' ? JSON.stringify(data, null, 2) : data;
+    }
+
+    // Q1: Filter States starting with Vowels
+    function runQ1() {
+        const states = ["Andhra Pradesh", "Bihar", "Odisha", "Assam", "Gujarat", "Uttar Pradesh", "Kerala"];
+        const result = states.filter(state => !['A','E','I','O','U'].includes(state[0].toUpperCase()));
+        show('res1', "Original: " + states + "\nFiltered: " + result);
+    }
+
+    // Q2: Reverse Word Order
+    function runQ2() {
+        let str = 'I love my India';
+        let result = str.split(' ').reverse().join(' ');
+        show('res2', result);
+    }
+
+    // Q3: Splice String
+    function runQ3() {
+        let string = 'INDIA';
+        let arr = string.split('');
+        // splice(start, deleteCount, item1, item2...)
+        arr.splice(3, 2, 'O', 'N', 'E', 'S', 'I', 'A');
+        show('res3', arr.join(''));
+    }
+
+    // Q4: Vowels & Consonants
+    function runQ4() {
+        let str = document.getElementById('strInput').value.toLowerCase();
+        let vowels = 0, consonants = 0;
+        for (let char of str) {
+            if (/[a-z]/.test(char)) {
+                "aeiou".includes(char) ? vowels++ : consonants++;
+            }
+        }
+        show('res4', `Vowels: ${vowels}, Consonants: ${consonants}`);
+    }
+
+    // Q5: Replace Function
+    function correctfn(string, wrong, correct) {
+        return string.replace(wrong, correct);
+    }
+    function runQ5() {
+        let s = "I love JavaScrip";
+        show('res5', correctfn(s, "JavaScrip", "JavaScript"));
+    }
+
+    // Q6: Filter > 5
+    function runQ6() {
+        let inputArr = [1,2,3,9,10,7,5,4,3];
+        let res = inputArr.filter(num => num > 5);
+        show('res6', res);
+    }
+
+    // Q7: Map and Reduce
+    function runQ7() {
+        const students = [
+            { name: "Ram", scores: [80, 70, 60] },
+            { name: "Mohan", scores: [80, 70, 90] },
+            { name: "Sai", scores: [60, 70, 80] },
+            { name: "Hemang", scores: [90, 90, 80, 80] },
+        ];
+        const output = students.map(s => ({
+            name: s.name,
+            average: s.scores.reduce((a, b) => a + b) / s.scores.length
+        }));
+        show('res7', output);
+    }
+
+    // Q8: Repeated Sum
+    function runQ8() {
+        let n = document.getElementById('numInput').value;
+        while (n.toString().length > 1) {
+            n = n.toString().split('').reduce((a, b) => parseInt(a) + parseInt(b), 0);
+        }
+        show('res8', "Single Digit Sum: " + n);
+    }
+
+    // Q9: Word Count
+    function runQ9() {
+        let para = "JavaScript is very powerful for web development.";
+        let count = para.trim().split(/\s+/).length;
+        show('res9', "Word Count: " + count);
+    }
+
+    // Q10: Reverse String
+    function runQ10() {
+        let input = "Hello";
+        show('res10', input.split('').reverse().join(''));
+    }
+
+    // Q11: Complex Object Average
+    function runQ11() {
+        const input = {
+            student1: { subject1: 44, subject2: 56, subject3: 87, subject4: 97, subject5: 37 },
+            student2: { subject1: 44, subject2: 56, subject3: 87, subject4: 97, subject5: 37 },
+            student3: { subject1: 44, subject2: 56, subject3: 87, subject4: 97, subject5: 37 }
+        };
+        const output = Object.keys(input).map(key => {
+            let scores = Object.values(input[key]);
+            let avg = scores.reduce((a, b) => a + b) / scores.length;
+            return { [key]: { average: Math.round(avg) } };
+        });
+        show('res11', output);
+    }
+</script>
+</body>
+</html>

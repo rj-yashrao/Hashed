@@ -1,0 +1,48 @@
+/* --- Theme Toggle Styles --- */
+.day {
+    background-color: white;
+    color: black;
+}
+
+.night {
+    background-color: black;
+    color: gold;
+}
+
+.button_night {
+    background-color: darkblue;
+    color: white;
+}
+
+.button_day {
+    background-color: white;
+    color: black;
+}
+
+html, body {
+    margin: 0px;
+    height: 100%;
+}
+
+#app {
+    height: 100%;
+    padding: 20px;
+}
+
+/* --- Container Styling --- */
+#container {
+    margin-top: 20px;
+    border: 2px dashed #ccc;
+    min-height: 150px;
+    padding: 10px;
+}
+
+/* Optional: styling for the created divs so they are visible */
+#container div {
+    background-color: lightblue;
+    margin: 5px;
+    border: 1px solid blue;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
